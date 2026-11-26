@@ -1,0 +1,13 @@
+[project]
+name = "laser-os-builder"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Offline Laser NS6575/8349 OS builder"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+extend-exclude = ["work", "out"]

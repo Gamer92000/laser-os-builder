@@ -1,0 +1,8 @@
+# The root transport is USB, as on every other Echo Dot Assist model.  The
+# stock init.mt851x.usb.rc turns the TCP listener on at boot; this file is
+# imported after it and turns the listener back off (the port's rc does
+# the same).
+on boot
+    setprop service.adb.tcp.port -1
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
