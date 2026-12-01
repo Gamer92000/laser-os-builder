@@ -134,3 +134,12 @@ and not through Firebreak's route. The images were this builder's:
   USB rc's.
 - What the port does after its first boot (setup, Home Assistant): that
   is the port's own record, in echo-dot-assist.
+
+## No-serial follow-up
+
+2026-11-30: the build takes no `--serial` and `bundle.json` carries none.
+No Laser image ever took one, so one bundle serves every Echo, and
+Firebreak reads the serial from the access loader it starts in the Echo.
+Builder tests (59) and lint pass. No bundle has been built with this
+change, and no Echo has been rooted by a Firebreak that was given no
+serial.

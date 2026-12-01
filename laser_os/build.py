@@ -41,7 +41,6 @@ def main() -> None:
         "qemu-arm/qemu-arm-static on PATH, then /usr/bin/qemu-arm-static — sudo's "
         "secure_path hides a user-local binary)",
     )
-    parser.add_argument("--serial", required=True)
     args = parser.parse_args()
     args.output.mkdir(exist_ok=False, parents=True)
     for name, checksum in STOCK.items():
@@ -62,7 +61,6 @@ def main() -> None:
         "format": 1,
         "images": {},
         "product": "laser",
-        "serial": args.serial,
     }
     for path in sorted(args.output.glob("*.img")):
         manifest["images"][path.stem] = {

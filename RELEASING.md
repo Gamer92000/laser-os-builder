@@ -14,9 +14,9 @@ changes against the preceding release.
 If downloadable artifacts are later released, attach them to the matching
 GitHub release with their sizes and SHA-256 checksums; keep them out of
 Git. Publish only artifacts intentionally built for distribution. A
-bundle's manifest names one USB serial, which Firebreak checks before it
-touches USB, and a `--port` bake embeds the builder's own `update.pub`,
-so a maintainer's local bundle is not a generic release image.
+`--port` bake embeds the builder's own `update.pub`, and every bundle
+contains Amazon's code, so a maintainer's local bundle is not a generic
+release image.
 
 This describes future publication. No XDA thread or binary release is
 claimed by the current source repository.

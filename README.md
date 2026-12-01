@@ -45,12 +45,10 @@ file through `--ota`. It also extracts the pinned Magisk v30.7
 no hardcoded CDN fallback.
 
 ```sh
-LASER_SERIAL=REPLACE_WITH_USB_SERIAL
 sudo python3 -m laser_os.build \
   --images "$PWD/work/inputs/images" \
   --adbd "$PWD/work/inputs/adbd" \
   --policy "$PWD/work/inputs/magiskpolicy32" \
-  --serial "$LASER_SERIAL" \
   --output "$PWD/work/bundle"
 ```
 
@@ -60,7 +58,9 @@ and preserve ownership and SELinux labels: the builder copies the stock
 host key, as on every other Echo Dot Assist model; OTA autostart off;
 SELinux enforcing with a permissive root domain), unmounts and
 `e2fsck`s it, and writes it as `system_a.img` with a `bundle.json`
-manifest. The image fits both system slots without resizing. Keep the
+manifest. The build takes no USB serial: one bundle serves every Echo, and
+Firebreak reads the serial from the loader it starts in the Echo. The
+image fits both system slots without resizing. Keep the
 build's scratch space off a memory-backed `/tmp` on a small machine:
 `TMPDIR="$PWD/work/tmp"`.
 
@@ -108,8 +108,7 @@ Follow [Firebreak's Laser installation guide][install] to install it:
 
 ```sh
 uv run firebreak unlock --device laser \
-  --bundle /absolute/path/to/laser-os-builder/work/bundle \
-  --serial "$LASER_SERIAL"
+  --bundle /absolute/path/to/laser-os-builder/work/bundle
 ```
 
 Run that last command from the Firebreak checkout. It writes the rooted

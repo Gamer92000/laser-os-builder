@@ -24,11 +24,11 @@ with the SquashFS staging replaced by an ext4 loop mount.
 The OS repository is a stock Fire OS repacker, not a LineageOS device
 tree. His LineageOS OTA script is evidence for separating releases from
 source, not a compatible build or update implementation for Laser. Its
-automatic upload and OTA behavior is not copied. Device-specific build
-serials make our completed images local build outputs.
+automatic upload and OTA behavior is not copied. The completed images are
+local build outputs: they contain Amazon's code.
 
-The builder runs on its own; the manifest records the serial, build,
-size and hash of what was built. Small FIT/CPIO and OTA helpers remain
+The builder runs on its own; the manifest records the build, size and
+hash of what was built. Small FIT/CPIO and OTA helpers remain
 vendored so a build does not require an installer checkout or a private
 Git package dependency.
 
